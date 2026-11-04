@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 645" width="720" height="645">
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000" />
+    </marker>
+  </defs>
+<rect width="720" height="645" fill="#ffffff" />
+<text x="360" y="28" font-family="'Segoe UI', Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#000000">Kelola Koleksi / Album</text>
+<rect x="10" y="40" width="700" height="590" fill="none" stroke="#000000" stroke-width="2.5" />
+<line x1="360" y1="40" x2="360" y2="630" stroke="#000000" stroke-width="2" />
+<line x1="10" y1="76" x2="710" y2="76" stroke="#000000" stroke-width="2" />
+<text x="185" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">Admin / User</text>
+<text x="535" y="64" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#000000">Sistem</text>
+
+    <circle cx="185" cy="105" r="12" fill="#000000" />
+    <text x="207" y="120" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="normal" fill="#000000">Awal</text>
+  
+<line x1="185" y1="117" x2="185" y2="150" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+<path d="M 320 178 L 360 178 L 360 253 L 400 253" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+<path d="M 400 253 L 360 253 L 360 328 L 320 328" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+<path d="M 320 328 L 360 328 L 360 403 L 400 403" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+<path d="M 400 403 L 360 403 L 360 478 L 320 478" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+<path d="M 320 478 L 360 478 L 360 553 L 400 553" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+      <rect x="50" y="150" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="185" y="182" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Memilih Menu Koleksi / Album</text>
+      
+
+      <rect x="400" y="225" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="535" y="257" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Menampilkan Halaman Koleksi dan Daftar Album</text>
+      
+
+      <rect x="50" y="300" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="185" y="324" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Membuat Koleksi Baru atau Menambahkan Aset</text>
+      
+
+        <text x="185" y="340" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">ke dalam Koleksi</text>
+      
+
+      <rect x="400" y="375" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="535" y="399" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Menyimpan Data Koleksi dan Menghubungkan</text>
+      
+
+        <text x="535" y="415" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Aset ke Album Terkait</text>
+      
+
+      <rect x="50" y="450" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="185" y="482" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Melakukan Edit atau Hapus Koleksi</text>
+      
+
+      <rect x="400" y="525" width="270" height="56" rx="24" ry="24" fill="#70cfff" stroke="#000000" stroke-width="1.8" />
+    
+
+        <text x="535" y="549" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Menyimpan Perubahan Data atau</text>
+      
+
+        <text x="535" y="565" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#000000">Menghapus Koleksi dari Sistem</text>
+      
+
+    <line x1="535" y1="581" x2="535" y2="602" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+    <circle cx="535" cy="616" r="13" fill="#ffffff" stroke="#000000" stroke-width="2" />
+    <circle cx="535" cy="616" r="8" fill="#000000" />
+    <text x="557" y="621" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="normal" fill="#000000">Akhir</text>
+  
+</svg>
