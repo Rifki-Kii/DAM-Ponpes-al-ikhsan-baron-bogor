@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entity Relationship Diagram (ERD) - DAM Ponpes</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+    header.top-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .header-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+    .erd-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+    .erd-wrapper svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .card-info {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .card-info h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    table.table-dict {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.table-dict th, table.table-dict td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    table.table-dict th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+    }
+    table.table-dict tr:hover td {
+      background: #f1f5f9;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-pk { background: #fef08a; color: #854d0e; }
+    .badge-fk { background: #fee2e2; color: #991b1b; }
+    .badge-rel { background: #e0f2fe; color: #075985; }
+
+    @media print {
+      header.top-header, .header-actions, .card-info {
+        display: none !important;
+      }
+      body { background: #ffffff; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .erd-wrapper { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-container">
+      <div class="header-title">
+        <h1>Relational Database Diagram (ERD) - DAM Ponpes</h1>
+        <p>Skema Relasi Database Fisik (MySQL Workbench Standard Style)</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="index.html">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8z"/></svg>
+          Lihat Activity Diagram
+        </a>
+        <button class="btn btn-primary" onclick="downloadPng()">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>
+          Unduh PNG (High-Res)
+        </button>
+        <a class="btn btn-secondary" href="diagrams/erd_relasi_database.svg" download="erd_relasi_database.svg">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/></svg>
+          Unduh SVG
+        </a>
+        <button class="btn btn-secondary" onclick="window.print()">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/></svg>
+          Cetak ke PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="erd-wrapper" id="erdContainer">
+      <!-- Embedded SVG -->
+      <object id="svgObject" data="diagrams/erd_relasi_database.svg" type="image/svg+xml" style="width: 100%; height: 800px;"></object>
+    </div>
+
+    <div class="card-info">
+      <h2>Kamus Relasi Antar Tabel (Relational Mapping Dictionary)</h2>
+      <table class="table-dict">
+        <thead>
+          <tr>
+            <th>Tabel Utama (Parent)</th>
+            <th>Tabel Terkait (Child / Pivot)</th>
+            <th>Kunci Penghubung (PK &rarr; FK)</th>
+            <th>Kardinalitas</th>
+            <th>Deskripsi Relasi Bisnis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>users</strong></td>
+            <td><strong>assets</strong></td>
+            <td><code>users.id</code> &rarr; <code>assets.user_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Satu pengguna (staf/admin) dapat mengunggah banyak aset digital.</td>
+          </tr>
+          <tr>
+            <td><strong>categories</strong></td>
+            <td><strong>assets</strong></td>
+            <td><code>categories.id</code> &rarr; <code>assets.category_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Setiap aset digital dikelompokkan ke dalam satu kategori utama.</td>
+          </tr>
+          <tr>
+            <td><strong>assets</strong> &amp; <strong>tags</strong></td>
+            <td><strong>asset_tag</strong></td>
+            <td><code>asset_id</code> &amp; <code>tag_id</code></td>
+            <td><span class="badge badge-rel">N : M</span></td>
+            <td>Satu aset bisa memiliki banyak tag, dan satu tag bisa disematkan ke banyak aset.</td>
+          </tr>
+          <tr>
+            <td><strong>assets</strong> &amp; <strong>collections</strong></td>
+            <td><strong>asset_collection</strong></td>
+            <td><code>asset_id</code> &amp; <code>collection_id</code></td>
+            <td><span class="badge badge-rel">N : M</span></td>
+            <td>Satu koleksi/album memuat banyak aset, dan satu aset bisa masuk ke beberapa album.</td>
+          </tr>
+          <tr>
+            <td><strong>users</strong></td>
+            <td><strong>collections</strong></td>
+            <td><code>users.id</code> &rarr; <code>collections.user_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Pengguna membuat dan memiliki album/koleksi aset digital miliknya.</td>
+          </tr>
+          <tr>
+            <td><strong>assets</strong></td>
+            <td><strong>asset_versions</strong></td>
+            <td><code>assets.id</code> &rarr; <code>asset_versions.asset_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Setiap perubahan file baru dicatat sebagai riwayat versi aset digital.</td>
+          </tr>
+          <tr>
+            <td><strong>users</strong></td>
+            <td><strong>asset_versions</strong></td>
+            <td><code>users.id</code> &rarr; <code>asset_versions.user_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Mencatat staf/pengguna yang mengunggah versi revisi baru dari aset.</td>
+          </tr>
+          <tr>
+            <td><strong>assets / collections</strong></td>
+            <td><strong>share_links</strong></td>
+            <td><code>shareable_id</code> &amp; <code>shareable_type</code></td>
+            <td><span class="badge badge-rel">Polymorphic (1 : N)</span></td>
+            <td>Tautan berbagi publik dengan fitur kedaluwarsa dan kata sandi opsional.</td>
+          </tr>
+          <tr>
+            <td><strong>users</strong></td>
+            <td><strong>sessions</strong></td>
+            <td><code>users.id</code> &rarr; <code>sessions.user_id</code></td>
+            <td><span class="badge badge-rel">1 : N</span></td>
+            <td>Menyimpan riwayat dan status sesi login pengguna yang aktif di web.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function downloadPng() {
+      const response = await fetch('diagrams/erd_relasi_database.svg');
+      const svgText = await response.text();
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const img = new Image();
+
+      const scale = 2; // Ultra High-Res (2x)
+      const width = 1320;
+      const height = 800;
+
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      ctx.scale(scale, scale);
+
+      img.onload = function() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const a = document.createElement('a');
+        a.download = 'erd_relasi_database_dam_ponpes.png';
+        a.href = canvas.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgText)));
+    }
+  </script>
+</body>
+</html>
