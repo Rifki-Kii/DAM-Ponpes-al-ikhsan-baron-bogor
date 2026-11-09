@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perancangan Basis Data - DAM Ponpes Al-Ikhsan Baron Bogor</title>
+  <style>
+    /* ============= DOCUMENT STYLES (Skripsi-ready) ============= */
+    :root {
+      --accent: #1e40af;
+      --text-dark: #0f172a;
+      --text-body: #1e293b;
+      --text-muted: #64748b;
+      --border: #94a3b8;
+      --border-light: #cbd5e1;
+      --bg-header: #1e3a5f;
+      --bg-th: #dbeafe;
+      --bg-stripe: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      color: var(--text-body);
+      background: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* ---- TOP TOOLBAR (non-print) ---- */
+    .toolbar {
+      background: var(--bg-header);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .toolbar-title { font-size: 15px; font-weight: bold; font-family: Arial, sans-serif; }
+    .toolbar-title span { font-size: 12px; font-weight: normal; opacity: 0.8; display: block; }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; font-size: 12px; font-weight: 600;
+      border-radius: 6px; cursor: pointer; border: none;
+      text-decoration: none; font-family: Arial, sans-serif;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-success { background: #0d9488; color: #fff; }
+    .btn-success:hover { background: #0f766e; }
+    .btn-secondary { background: #fff; color: #1e293b; }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    /* ---- LAYOUT ---- */
+    .layout { display: flex; gap: 0; max-width: 1180px; margin: 24px auto; align-items: flex-start; padding: 0 12px; }
+
+    /* ---- SIDEBAR NAV ---- */
+    .sidebar {
+      width: 220px; flex-shrink: 0;
+      background: #fff; border: 1px solid var(--border-light);
+      border-radius: 8px; padding: 14px; position: sticky; top: 72px;
+      max-height: calc(100vh - 90px); overflow-y: auto;
+      font-family: Arial, sans-serif; margin-right: 20px;
+    }
+    .sidebar h3 {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); margin-bottom: 10px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 8px; font-size: 11.5px; color: #334155;
+      text-decoration: none; border-radius: 5px; margin-bottom: 2px;
+      transition: background 0.1s;
+    }
+    .nav-item:hover { background: #eff6ff; color: var(--accent); }
+    .nav-num {
+      background: #dbeafe; color: var(--accent);
+      font-size: 10px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ---- MAIN DOCUMENT ---- */
+    .document {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #c0c0c0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      padding: 48px 56px 64px 56px;
+      min-height: 100vh;
+    }
+
+    /* ---- DOCUMENT HEADING ---- */
+    .doc-section-title {
+      font-size: 14pt;
+      font-weight: bold;
+      text-decoration: underline;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      font-family: "Times New Roman", serif;
+    }
+    .doc-intro {
+      font-size: 12pt;
+      text-align: justify;
+      margin-bottom: 28px;
+      line-height: 1.8;
+    }
+
+    /* ---- TABLE SECTIONS ---- */
+    .table-section {
+      margin-bottom: 36px;
+      scroll-margin-top: 90px;
+      page-break-inside: avoid;
+    }
+    .table-subheader {
+      font-size: 12pt;
+      font-weight: bold;
+      text-decoration: underline;
+      margin-bottom: 8px;
+    }
+    .table-description {
+      font-size: 12pt;
+      text-align: justify;
+      margin-bottom: 14px;
+      line-height: 1.8;
+    }
+    .table-caption-wrapper {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .table-caption {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+
+    .table-container { overflow-x: auto; }
+
+    .perancangan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11pt;
+      font-family: "Times New Roman", serif;
+    }
+    .perancangan-table th,
+    .perancangan-table td {
+      border: 1.5px solid #374151;
+      padding: 6px 10px;
+      vertical-align: middle;
+    }
+    .perancangan-table thead th {
+      background: var(--bg-th);
+      font-weight: bold;
+      text-align: center;
+      font-size: 11pt;
+    }
+    .perancangan-table tbody tr:nth-child(even) td {
+      background: var(--bg-stripe);
+    }
+    .perancangan-table td.col-no {
+      text-align: center;
+      width: 36px;
+    }
+    .perancangan-table td.col-field {
+      text-align: center;
+      font-family: "Courier New", monospace;
+      font-size: 10.5pt;
+    }
+    .perancangan-table td.col-type {
+      text-align: center;
+      font-family: "Courier New", monospace;
+      font-size: 10pt;
+    }
+    .perancangan-table td.col-ket {
+      text-align: center;
+      font-size: 10.5pt;
+    }
+    .perancangan-table th.col-no  { width: 5%; }
+    .perancangan-table th.col-field { width: 22%; }
+    .perancangan-table th.col-type  { width: 28%; }
+    .perancangan-table th.col-ket   { width: 45%; }
+
+    code {
+      font-family: "Courier New", monospace;
+      font-size: 10.5pt;
+      background: none;
+    }
+
+    /* ============= PRINT STYLES ============= */
+    @media print {
+      body { background: #fff; }
+      .toolbar, .sidebar, .toolbar-actions { display: none !important; }
+      .layout { max-width: 100%; margin: 0; padding: 0; display: block; }
+      .document { border: none; box-shadow: none; padding: 20px 32px 40px 32px; }
+      .table-section { page-break-inside: avoid; }
+      .perancangan-table th,
+      .perancangan-table td { border-color: #000 !important; }
+      .perancangan-table thead th { background: #c7d9f7 !important; -webkit-print-color-adjust: exact; }
+      .perancangan-table tbody tr:nth-child(even) td { background: #f5f8ff !important; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOOLBAR (non-print) -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      Perancangan Basis Data — DAM Ponpes Al-Ikhsan Baron Bogor
+      <span>11 Tabel Database | Format Laporan Skripsi</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" onclick="window.print()">
+        🖨️ Cetak / Simpan PDF
+      </button>
+      <a class="btn btn-secondary" href="erd.html">
+        🔗 Lihat ERD Database
+      </a>
+      <a class="btn btn-secondary" href="index.html">
+        ← Activity Diagram
+      </a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar">
+      <h3>Navigasi Tabel</h3>
+        <a href="#tabel-users" class="nav-item"><span class="nav-num">1</span> Tabel Users</a>
+        <a href="#tabel-categories" class="nav-item"><span class="nav-num">2</span> Tabel Categories</a>
+        <a href="#tabel-tags" class="nav-item"><span class="nav-num">3</span> Tabel Tags</a>
+        <a href="#tabel-assets" class="nav-item"><span class="nav-num">4</span> Tabel Assets</a>
+        <a href="#tabel-asset_tag" class="nav-item"><span class="nav-num">5</span> Tabel Asset_Tag (Pivot)</a>
+        <a href="#tabel-collections" class="nav-item"><span class="nav-num">6</span> Tabel Collections</a>
+        <a href="#tabel-asset_collection" class="nav-item"><span class="nav-num">7</span> Tabel Asset_Collection (Pivot)</a>
+        <a href="#tabel-asset_versions" class="nav-item"><span class="nav-num">8</span> Tabel Asset_Versions</a>
+        <a href="#tabel-share_links" class="nav-item"><span class="nav-num">9</span> Tabel Share_Links</a>
+        <a href="#tabel-sessions" class="nav-item"><span class="nav-num">10</span> Tabel Sessions</a>
+        <a href="#tabel-password_reset_tokens" class="nav-item"><span class="nav-num">11</span> Tabel Password_Reset_Tokens</a>
+    </nav>
+
+    <!-- MAIN DOCUMENT -->
+    <main class="document">
+      <div class="doc-section-title">Perancangan Basis Data</div>
+      <p class="doc-intro">
+        Basis data atau <em>database</em> adalah kumpulan data yang terstruktur dan
+        akan digunakan sebagai tempat untuk menyimpan data yang memiliki relasi antar data
+        di dalamnya. Berikut adalah perancangan basis data yang digunakan pada Sistem
+        Manajemen Aset Digital Pondok Pesantren Al-Ikhsan Baron Bogor.
+      </p>
+
+      
+      <!-- TABLE 1: USERS -->
+      <div class="table-section" id="tabel-users">
+        <div class="table-subheader">1. Tabel Users</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan data akun pengguna sistem, baik Administrator maupun pengguna biasa (staf) yang memiliki hak akses ke sistem manajemen aset digital.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.1 Tabel Users</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>name</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>username</code></td>
+              <td class="col-type">varchar(50)</td>
+              <td class="col-ket">Unique, Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>email</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Unique, Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>email_verified_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>password</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null (Hashed Bcrypt)</td>
+            </tr>
+            <tr>
+              <td class="col-no">7</td>
+              <td class="col-field"><code>role</code></td>
+              <td class="col-type">enum('admin','user')</td>
+              <td class="col-ket">Default 'user', Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">8</td>
+              <td class="col-field"><code>remember_token</code></td>
+              <td class="col-type">varchar(100)</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">9</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">10</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 2: CATEGORIES -->
+      <div class="table-section" id="tabel-categories">
+        <div class="table-subheader">2. Tabel Categories</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan data kategori yang digunakan sebagai klasifikasi utama aset digital dalam sistem, seperti kategori foto kegiatan, dokumen, desain grafis, dan lain-lain.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.2 Tabel Categories</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>name</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>description</code></td>
+              <td class="col-type">text</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 3: TAGS -->
+      <div class="table-section" id="tabel-tags">
+        <div class="table-subheader">3. Tabel Tags</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan data label atau tag yang digunakan sebagai penanda tambahan pada aset digital agar memudahkan pencarian dan penyaringan konten.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.3 Tabel Tags</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>name</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 4: ASSETS -->
+      <div class="table-section" id="tabel-assets">
+        <div class="table-subheader">4. Tabel Assets</div>
+        <p class="table-description">Tabel ini merupakan tabel inti yang digunakan untuk menyimpan seluruh data aset digital yang diunggah ke dalam sistem, mencakup informasi file, metadata, kategori, dan statistik pengunduhan.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.4 Tabel Assets</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>user_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (users.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>category_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (categories.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>title</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>file_path</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null (Path file pada storage)</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>thumbnail_path</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Nullable (Thumbnail gambar/foto)</td>
+            </tr>
+            <tr>
+              <td class="col-no">7</td>
+              <td class="col-field"><code>file_type</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null (Ekstensi: jpg, pdf, cdr, dll.)</td>
+            </tr>
+            <tr>
+              <td class="col-no">8</td>
+              <td class="col-field"><code>file_size</code></td>
+              <td class="col-type">int(11)</td>
+              <td class="col-ket">Not Null (Ukuran dalam Kilobyte)</td>
+            </tr>
+            <tr>
+              <td class="col-no">9</td>
+              <td class="col-field"><code>download_count</code></td>
+              <td class="col-type">int(10) unsigned</td>
+              <td class="col-ket">Default 0, Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">10</td>
+              <td class="col-field"><code>is_public</code></td>
+              <td class="col-type">tinyint(1)</td>
+              <td class="col-ket">Default 0, Not Null (0=Private, 1=Publik)</td>
+            </tr>
+            <tr>
+              <td class="col-no">11</td>
+              <td class="col-field"><code>resolution</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">12</td>
+              <td class="col-field"><code>description</code></td>
+              <td class="col-type">text</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">13</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">14</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 5: ASSET_TAG -->
+      <div class="table-section" id="tabel-asset_tag">
+        <div class="table-subheader">5. Tabel Asset_Tag (Pivot)</div>
+        <p class="table-description">Tabel pivot ini digunakan untuk menyimpan relasi many-to-many antara tabel assets dan tabel tags, memungkinkan satu aset digital memiliki banyak tag sekaligus.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.5 Tabel Asset_Tag (Pivot)</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>asset_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (assets.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>tag_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (tags.id)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 6: COLLECTIONS -->
+      <div class="table-section" id="tabel-collections">
+        <div class="table-subheader">6. Tabel Collections</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan data koleksi atau album yang dibuat oleh pengguna untuk mengelompokkan beberapa aset digital secara tematik, misalnya album kegiatan pesantren per tahun.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.6 Tabel Collections</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>name</code></td>
+              <td class="col-type">varchar(100)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>description</code></td>
+              <td class="col-type">text</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>user_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (users.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>is_public</code></td>
+              <td class="col-type">tinyint(1)</td>
+              <td class="col-ket">Default 0, Not Null (0=Private, 1=Publik)</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">7</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 7: ASSET_COLLECTION -->
+      <div class="table-section" id="tabel-asset_collection">
+        <div class="table-subheader">7. Tabel Asset_Collection (Pivot)</div>
+        <p class="table-description">Tabel pivot ini digunakan untuk menyimpan relasi many-to-many antara tabel assets dan tabel collections, memungkinkan satu koleksi berisi banyak aset dan satu aset masuk ke beberapa koleksi.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.7 Tabel Asset_Collection (Pivot)</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>asset_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Foreign Key (assets.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>collection_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Foreign Key (collections.id)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 8: ASSET_VERSIONS -->
+      <div class="table-section" id="tabel-asset_versions">
+        <div class="table-subheader">8. Tabel Asset_Versions</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan riwayat versi dari sebuah aset digital. Setiap kali file aset diperbarui oleh pengguna, versi lama akan diarsipkan pada tabel ini sebagai rekam jejak revisi.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.8 Tabel Asset_Versions</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>asset_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (assets.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>version_number</code></td>
+              <td class="col-type">int(11)</td>
+              <td class="col-ket">Not Null (Nomor urut versi)</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>file_path</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null (Path file versi lama)</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>file_size</code></td>
+              <td class="col-type">int(11)</td>
+              <td class="col-ket">Not Null (Ukuran dalam Kilobyte)</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>user_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null, Foreign Key (users.id)</td>
+            </tr>
+            <tr>
+              <td class="col-no">7</td>
+              <td class="col-field"><code>description</code></td>
+              <td class="col-type">text</td>
+              <td class="col-ket">Nullable (Catatan perubahan versi)</td>
+            </tr>
+            <tr>
+              <td class="col-no">8</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">9</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 9: SHARE_LINKS -->
+      <div class="table-section" id="tabel-share_links">
+        <div class="table-subheader">9. Tabel Share_Links</div>
+        <p class="table-description">Tabel ini digunakan untuk menyimpan data tautan berbagi publik (share link) yang dibuat oleh pengguna internal untuk memberikan akses aset atau koleksi kepada pihak luar tanpa perlu login, dilengkapi fitur kedaluwarsa dan kata sandi opsional.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.9 Tabel Share_Links</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Primary Key, Not Null, Auto Increment</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>token</code></td>
+              <td class="col-type">varchar(64)</td>
+              <td class="col-ket">Unique, Not Null (Token unik URL)</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>shareable_type</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null (Polymorphic: App\Models\Asset / Collection)</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>shareable_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Not Null (ID entitas yang dibagikan)</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>password</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Nullable (Hashed, opsional)</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>expires_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable (Null = tidak kedaluwarsa)</td>
+            </tr>
+            <tr>
+              <td class="col-no">7</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">8</td>
+              <td class="col-field"><code>updated_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 10: SESSIONS -->
+      <div class="table-section" id="tabel-sessions">
+        <div class="table-subheader">10. Tabel Sessions</div>
+        <p class="table-description">Tabel ini digunakan oleh framework Laravel untuk menyimpan data sesi pengguna yang sedang aktif login pada sistem, termasuk informasi perangkat, alamat IP, dan payload sesi.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.10 Tabel Sessions</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>id</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Primary Key, Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>user_id</code></td>
+              <td class="col-type">bigint(20) unsigned</td>
+              <td class="col-ket">Nullable, Foreign Key (users.id), Index</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>ip_address</code></td>
+              <td class="col-type">varchar(45)</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">4</td>
+              <td class="col-field"><code>user_agent</code></td>
+              <td class="col-type">text</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            <tr>
+              <td class="col-no">5</td>
+              <td class="col-field"><code>payload</code></td>
+              <td class="col-type">longtext</td>
+              <td class="col-ket">Not Null (Data sesi terenkripsi)</td>
+            </tr>
+            <tr>
+              <td class="col-no">6</td>
+              <td class="col-field"><code>last_activity</code></td>
+              <td class="col-type">int(11)</td>
+              <td class="col-ket">Not Null, Index (Unix timestamp)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+      <!-- TABLE 11: PASSWORD_RESET_TOKENS -->
+      <div class="table-section" id="tabel-password_reset_tokens">
+        <div class="table-subheader">11. Tabel Password_Reset_Tokens</div>
+        <p class="table-description">Tabel ini digunakan oleh Laravel untuk menyimpan token reset kata sandi sementara yang dikirim melalui email ketika pengguna melakukan permintaan pemulihan akun.</p>
+
+        <div class="table-caption-wrapper">
+          <span class="table-caption">Tabel 4.11 Tabel Password_Reset_Tokens</span>
+        </div>
+
+        <div class="table-container">
+          <table class="perancangan-table">
+            <thead>
+              <tr>
+                <th class="col-no">No</th>
+                <th class="col-field">Nama Field</th>
+                <th class="col-type">Tipe Data</th>
+                <th class="col-ket">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td class="col-no">1</td>
+              <td class="col-field"><code>email</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Primary Key, Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">2</td>
+              <td class="col-field"><code>token</code></td>
+              <td class="col-type">varchar(255)</td>
+              <td class="col-ket">Not Null</td>
+            </tr>
+            <tr>
+              <td class="col-no">3</td>
+              <td class="col-field"><code>created_at</code></td>
+              <td class="col-type">timestamp</td>
+              <td class="col-ket">Nullable</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  
+    </main>
+  </div>
+
+</body>
+</html>
